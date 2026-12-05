@@ -17,7 +17,7 @@ Edit the values below directly on GitHub (click the pencil icon, change the text
 - pec:
 - youtube_href: https://www.youtube.com/@AlessioPancella
 - linkedin_href: https://www.linkedin.com/in/alessio-pancella-68681413a/
-- private_events_href:
+- private_events_href: eventi/
 - hero_reel_youtube_id: KS73equomm0
 - hero_reel_duration: 01:45
 - red_partner_youtube_id: KS73equomm0

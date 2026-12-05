@@ -14,7 +14,10 @@ Tutti i testi e le impostazioni si trovano nella cartella **`content/`**:
 | [`content/studio.md`](content/studio.md) | Contatti, indirizzo, **P.IVA**, PEC, YouTube, LinkedIn, link Eventi Privati, ID Showreel/RED e lista **progetti (`## Works`)**. |
 | [`content/it.md`](content/it.md) | Tutti i testi del sito in **Italiano** (titoli, NDA, RED, servizi, biografia, footer). |
 | [`content/en.md`](content/en.md) | Tutti i testi del sito in **Inglese**. |
-| [`llms.txt`](llms.txt) | Scheda riassuntiva letta dagli agenti AI (ChatGPT, Perplexity, Gemini, Claude). Aggiornala se cambi servizi principali o contatti. |
+| [`llms.txt`](llms.txt) | Scheda riassuntiva letta dagli agenti AI per il sito B2B. |
+| [`eventi/content/studio.md`](eventi/content/studio.md) | Contatti, Instagram, Wedding Film e Galleria Foto del sito **Eventi Privati (`/eventi/`)**. |
+| [`eventi/content/it.md`](eventi/content/it.md) / [`en.md`](eventi/content/en.md) | Testi IT/EN del sito **Eventi Privati & Matrimoni in Abruzzo**. |
+| `eventi/photos/` | Cartella immagini della galleria fotografica (carica qui nuove `.jpg`/`.webp` e aggiungile in `eventi/content/studio.md`). |
 
 ### 2. Come modificare un file dal browser
 1. Clicca sul file che vuoi modificare (es. `content/studio.md` o `content/it.md`).
