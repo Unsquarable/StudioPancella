@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <title>Alessio Pancella — Produzione Video B2B &amp; Industriale | RED Partner</title>
+  <meta
+    name="description"
+    content="Studio di produzione video B2B, commerciale e industriale a Lanciano. Partner RED Digital Cinema. Workflow protetto da NDA."
+  />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skipToContent">Salta al contenuto principale</a>
+
+  <!-- STICKY HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span id="brand-name">ALESSIO PANCELLA</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#work" data-i18n="nav.work">ARCHIVIO / NDA</a>
+        <a href="#red-partner" data-i18n="nav.red">RED PARTNER</a>
+        <a href="#protocol" data-i18n="nav.protocol">PROTOCOLLO NDA</a>
+        <a href="#capabilities" data-i18n="nav.capabilities">CAPACITÀ</a>
+        <a href="#contact" data-i18n="nav.contact">CONTATTI</a>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="ctrl-btn is-active" data-lang="it" aria-pressed="true">IT</button>
+          <span class="ctrl-sep" aria-hidden="true">/</span>
+          <button type="button" class="ctrl-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" id="invert-btn" class="ctrl-btn ctrl-btn--invert" aria-pressed="false">
+          <span aria-hidden="true">◐</span>
+          <span data-i18n="nav.invert">INVERT</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO — DIRECTOR'S MONITOR -->
+    <section id="top" class="hero section-border">
+      <div class="container">
+        <div class="monitor-bar">
+          <div class="rec-indicator">
+            <span class="rec-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.recLabel">REC // RED DIGITAL CINEMA · 8K VV · 24.00 FPS</span>
+          </div>
+          <div class="monitor-meta">
+            <span id="hero-coords">42.2266° N, 14.3902° E</span>
+            <span class="meta-divider" aria-hidden="true">|</span>
+            <span id="timecode" class="tabular">TC 01:04:12:08</span>
+          </div>
+        </div>
+
+        <p class="eyebrow" data-i18n="hero.eyebrow">
+          LANCIANO, IT // STUDIO FONDATO NEL 2017 · B2B FILM PRODUCTION
+        </p>
+
+        <h1 class="hero-title">
+          <span data-i18n="hero.headlineLine1">CINEMA INDUSTRIALE</span><br />
+          <span data-i18n="hero.headlineLine2">&amp; COMMERCIALE.</span>
+        </h1>
+
+        <div class="hero-footer">
+          <p class="hero-lead" data-i18n="hero.lead"></p>
+
+          <div class="hero-actions">
+            <button type="button" id="hero-reel-btn" class="btn btn--primary">
+              <span aria-hidden="true">▶</span>
+              <span data-i18n="hero.ctaReel">GUARDA REEL</span>
+              <span id="hero-reel-duration" class="btn-meta">[01:45]</span>
+            </button>
+            <a id="hero-screener-link" href="mailto:info@alessiopancella.it" class="btn btn--outline">
+              <span data-i18n="hero.ctaScreener">RICHIEDI SCREENER NDA</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 // SELECTED WORK & NDA ARCHIVE -->
+    <section id="work" class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index" data-i18n="work.index">01 // ARCHIVIO SELEZIONATO &amp; NDA</p>
+          <h2 class="section-title" data-i18n="work.heading">POCHI LAVORI PUBBLICI. MASSIMA RISERVATEZZA.</h2>
+        </div>
+
+        <div class="nda-callout">
+          <div class="nda-callout-tag">NDA-FIRST</div>
+          <div class="nda-callout-body">
+            <h3 class="nda-callout-title" data-i18n="work.ndaBannerTitle"></h3>
+            <p class="nda-callout-text" data-i18n="work.ndaBannerBody"></p>
+          </div>
+        </div>
+
+        <div id="works-list" class="works-list" aria-live="polite"></div>
+
+        <div class="screener-strip">
+          <p class="screener-strip-text" data-i18n="work.screenerStripText"></p>
+          <a id="work-screener-link" href="mailto:info@alessiopancella.it" class="btn btn--primary">
+            <span data-i18n="work.screenerStripCta">RICHIEDI ACCESSO SCREENER PRIVATO →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // PARTNER — RED DIGITAL CINEMA -->
+    <section id="red-partner" class="section section-border red-section">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index" data-i18n="red.index">02 // HARDWARE &amp; PARTNERSHIP</p>
+          <div class="red-title-row">
+            <span class="red-badge" data-i18n="red.badge">PARTNER UFFICIALE</span>
+            <h2 class="section-title" data-i18n="red.heading">RED DIGITAL CINEMA.</h2>
+          </div>
+        </div>
+
+        <div class="red-grid">
+          <div class="red-info">
+            <p class="red-lead" data-i18n="red.lead"></p>
+            <dl id="red-specs" class="specs-grid"></dl>
+          </div>
+
+          <div class="red-player-card">
+            <div class="red-player-frame" id="red-player-slot">
+              <div class="red-frame-overlay">
+                <div class="red-frame-top">
+                  <span class="rec-indicator">
+                    <span class="rec-dot" aria-hidden="true"></span>
+                    <span>RED // 8K VV RAW</span>
+                  </span>
+                  <span class="mono-dim">16:9 · 24FPS</span>
+                </div>
+                <div class="red-frame-center">
+                  <div class="red-wordmark" aria-hidden="true">RED</div>
+                  <button type="button" id="red-play-btn" class="btn btn--primary">
+                    <span aria-hidden="true">▶</span>
+                    <span data-i18n="red.videoPlayLabel">AVVIA SHOWCASE RED</span>
+                  </button>
+                </div>
+                <div class="red-frame-bottom">
+                  <span data-i18n="red.videoCaption">PARTNER RED DIGITAL CAMERA — SHOWCASE</span>
+                  <span class="mono-dim" data-i18n="red.videoCookieNote">Nessun cookie caricato fino al click.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // CONFIDENTIALITY PROTOCOL -->
+    <section id="protocol" class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index" data-i18n="protocol.index">03 // PROTOCOLLO DI RISERVATEZZA</p>
+          <h2 class="section-title" data-i18n="protocol.heading">PROGETTATO PER TUTELARE LA TUA IP.</h2>
+        </div>
+
+        <div id="protocol-grid" class="protocol-grid"></div>
+      </div>
+    </section>
+
+    <!-- 04 // CAPABILITIES & STUDIO -->
+    <section id="capabilities" class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index" data-i18n="capabilities.index">04 // CAPACITÀ &amp; STUDIO</p>
+          <h2 class="section-title" data-i18n="capabilities.heading">PRODUZIONE B2B END-TO-END.</h2>
+        </div>
+
+        <div class="cap-layout">
+          <div class="cap-col">
+            <h3 class="sub-label" data-i18n="capabilities.servicesTitle">AMBITI DI PRODUZIONE</h3>
+            <ul id="services-list" class="services-list"></ul>
+          </div>
+
+          <div class="cap-col cap-col--bio">
+            <h3 class="sub-label" data-i18n="capabilities.bioTitle">LO STUDIO — ALESSIO PANCELLA</h3>
+            <div id="bio-paragraphs" class="bio-paragraphs"></div>
+            <dl id="studio-stats" class="stats-row"></dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // DIRECT CONTACT (ZERO FORMS) -->
+    <section id="contact" class="section section-border">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-index" data-i18n="contact.index">05 // CONTATTO DIRETTO</p>
+          <h2 class="section-title" data-i18n="contact.heading">NESSUN FORM. PARLIAMO SUBITO.</h2>
+        </div>
+
+        <p class="contact-lead" data-i18n="contact.lead"></p>
+
+        <div class="email-hero-block">
+          <a id="contact-email-link" href="mailto:info@alessiopancella.it" class="email-giant">
+            info@alessiopancella.it
+          </a>
+          <div class="email-actions">
+            <button type="button" id="copy-email-btn" class="btn btn--outline">
+              <span data-i18n="contact.copyEmail">COPIA EMAIL</span>
+            </button>
+            <a id="mailto-project-btn" href="mailto:info@alessiopancella.it" class="btn btn--primary">
+              <span data-i18n="contact.mailtoProject">NUOVO PROGETTO B2B ↗</span>
+            </a>
+            <a id="mailto-screener-btn" href="mailto:info@alessiopancella.it" class="btn btn--outline">
+              <span data-i18n="contact.mailtoScreener">RICHIEDI SCREENER NDA ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-card-label" data-i18n="contact.phoneLabel">STUDIO</div>
+            <a id="contact-landline" href="tel:+390872660011" class="contact-card-value">+39 0872 66 00 11</a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-label" data-i18n="contact.mobileLabel">CELLULARE / WHATSAPP</div>
+            <a id="contact-mobile" href="tel:+393505311018" class="contact-card-value">+39 350 531 1018</a>
+            <a id="contact-whatsapp" href="https://wa.me/393505311018" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.whatsappCta">
+              APRI WHATSAPP ↗
+            </a>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-label" data-i18n="contact.locationLabel">SEDE OPERATIVA</div>
+            <div id="contact-address" class="contact-card-value contact-card-value--sm">
+              Via Mario Bianco, 7 — 66034 Lanciano (CH), Italy
+            </div>
+            <a id="contact-maps" href="#" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.mapsCta">
+              APRI SU GOOGLE MAPS ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER — ITALIAN LEGAL, ZERO-COOKIE DISCLAIMER & CHANNELS -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-block">
+          <h3 class="footer-label" data-i18n="footer.legalHeading">DATI LEGALI &amp; AZIENDALI</h3>
+          <p class="footer-text">
+            <strong id="footer-brand">ALESSIO PANCELLA</strong><br />
+            <span id="footer-address">Via Mario Bianco, 7 — 66034 Lanciano (CH), Italy</span><br />
+            <span data-i18n="footer.pivaLabel">P.IVA</span>: <span id="footer-piva"></span>
+            <span id="footer-pec-wrap" hidden><br />PEC: <span id="footer-pec"></span></span>
+          </p>
+        </div>
+
+        <div class="footer-block">
+          <h3 class="footer-label" data-i18n="footer.cookieHeading">ZERO-COOKIE &amp; PRIVACY</h3>
+          <p class="footer-text" data-i18n="footer.cookieDisclaimer"></p>
+        </div>
+
+        <div class="footer-block">
+          <h3 class="footer-label" data-i18n="footer.channelsHeading">CANALI</h3>
+          <ul class="footer-links">
+            <li>
+              <a id="footer-youtube" href="https://www.youtube.com/@AlessioPancella" target="_blank" rel="noopener noreferrer">
+                YOUTUBE ↗
+              </a>
+            </li>
+            <li>
+              <a id="footer-linkedin" href="https://www.linkedin.com/in/alessio-pancella-68681413a/" target="_blank" rel="noopener noreferrer">
+                LINKEDIN ↗
+              </a>
+            </li>
+          </ul>
+          <div class="private-events-slot">
+            <span class="private-events-label" data-i18n="footer.privateEventsLabel"></span>
+            <span id="private-events-target"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footer.copyright">© 2026 Alessio Pancella — Tutti i diritti riservati.</span>
+        <span class="mono-dim">ZERO COOKIES · ZERO TRACKERS · STATIC B2B</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR CLICK-TO-LOAD YOUTUBE-NOCOOKIE PLAYER -->
+  <dialog id="video-modal" closedby="any" aria-labelledby="video-modal-title">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="video-modal-meta" class="mono-dim"></span>
+          <h1 id="video-modal-title" class="modal-title">Video</h1>
+        </div>
+        <div class="modal-actions">
+          <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-btn">
+            <span data-i18n="modal.openYoutube">APRI SU YOUTUBE ↗</span>
+          </a>
+          <form method="dialog">
+            <button type="submit" class="ctrl-btn ctrl-btn--invert" autofocus data-i18n="modal.close">
+              CHIUDI [ESC]
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="modal-video-wrap" id="video-modal-frame-host"></div>
+      <p class="modal-notice" data-i18n="modal.notice"></p>
+    </div>
+  </dialog>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
