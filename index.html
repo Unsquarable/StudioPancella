@@ -7,13 +7,126 @@
   <title>Alessio Pancella — Produzione Video B2B &amp; Industriale | RED Partner</title>
   <meta
     name="description"
-    content="Studio di produzione video B2B, commerciale e industriale a Lanciano. Partner RED Digital Cinema. Workflow protetto da NDA."
+    content="Studio di produzione video B2B, commerciale e industriale a Lanciano. Partner RED Digital Cinema. Workflow protetto da NDA per la massima tutela di IP e strategie aziendali."
   />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://www.alessiopancella.it/" />
+  <link rel="alternate" type="text/plain" href="/llms.txt" title="AI Agent & LLM Studio Briefing" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.alessiopancella.it/" />
+  <meta property="og:title" content="Alessio Pancella — Produzione Video B2B &amp; Industriale | RED Partner" />
+  <meta
+    property="og:description"
+    content="Produzione video B2B ad alta riservatezza. Partner RED Digital Cinema. Workflow NDA-first per tutelare proprietà intellettuale e strategie industriali."
+  />
+  <meta property="og:locale" content="it_IT" />
+  <meta property="og:locale:alternate" content="en_US" />
+
   <link rel="stylesheet" href="styles.css" />
+
+  <!-- Structured Data for Search Engines & AI Agents -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://www.alessiopancella.it/#studio",
+        "name": "Alessio Pancella — B2B & Industrial Film Production",
+        "url": "https://www.alessiopancella.it/",
+        "description": "Independent B2B, industrial, and commercial film production studio based in Lanciano, Italy. Official RED Digital Cinema Partner operating under strict NDA protocols to safeguard client intellectual property and industrial strategies.",
+        "foundingDate": "2017",
+        "email": "info@alessiopancella.it",
+        "telephone": "+39 0872 66 00 11",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Via Mario Bianco, 7",
+          "addressLocality": "Lanciano",
+          "addressRegion": "CH",
+          "postalCode": "66034",
+          "addressCountry": "IT"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 42.2266,
+          "longitude": 14.3902
+        },
+        "areaServed": [
+          { "@type": "Country", "name": "Italy" },
+          { "@type": "Place", "name": "International" }
+        ],
+        "sameAs": [
+          "https://www.youtube.com/@AlessioPancella",
+          "https://www.linkedin.com/in/alessio-pancella-68681413a/"
+        ],
+        "founder": { "@id": "https://www.alessiopancella.it/#founder" },
+        "knowsAbout": [
+          "B2B Video Production",
+          "Industrial Film Production",
+          "Commercial & Broadcast Spots",
+          "RED Digital Cinema 8K RAW",
+          "Drone & Aerial Cinematography",
+          "NDA-Protected R&D Documentation",
+          "Corporate Live Streaming"
+        ]
+      },
+      {
+        "@type": "Person",
+        "@id": "https://www.alessiopancella.it/#founder",
+        "name": "Alessio Pancella",
+        "jobTitle": "Cinematographer & B2B Film Producer",
+        "worksFor": { "@id": "https://www.alessiopancella.it/#studio" },
+        "sameAs": [
+          "https://www.youtube.com/@AlessioPancella",
+          "https://www.linkedin.com/in/alessio-pancella-68681413a/"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://www.alessiopancella.it/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why is Alessio Pancella's public B2B video portfolio intentionally small?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Over 80% of the studio's B2B productions document proprietary manufacturing lines, R&D prototypes, facilities, and confidential commercial strategies. Keeping those films offline under strict NDA is a core studio value to protect client IP. Private, sector-relevant screeners are available upon direct request."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What cinema camera system does the studio use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Alessio Pancella is an official RED Digital Cinema Partner, shooting on 8K VV large-format ecosystems with 16-bit REDCODE RAW and 17+ stops of dynamic range for cinema and broadcast delivery."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does this B2B studio offer web design, graphic design, or wedding videography?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. alessiopancella.it is exclusively dedicated to B2B, industrial, commercial, institutional, and music video production. Web and graphic design are not offered, and weddings or private events are handled separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can a company request a private NDA screener or B2B quote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contact the studio directly without web forms via email at info@alessiopancella.it, phone at +39 0872 66 00 11, or WhatsApp at +39 350 531 1018."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="skipToContent">Salta al contenuto principale</a>
+  <a class="skip-link" href="#main" data-i18n="meta.skip_to_content">Salta al contenuto principale</a>
 
   <!-- STICKY HEADER -->
   <header class="site-header">
@@ -23,7 +136,7 @@
         <span id="brand-name">ALESSIO PANCELLA</span>
       </a>
 
-      <nav class="site-nav" aria-label="Primary">
+      <nav id="primary-nav" class="site-nav" aria-label="Navigazione principale">
         <a href="#work" data-i18n="nav.work">ARCHIVIO / NDA</a>
         <a href="#red-partner" data-i18n="nav.red">RED PARTNER</a>
         <a href="#protocol" data-i18n="nav.protocol">PROTOCOLLO NDA</a>
@@ -32,7 +145,7 @@
       </nav>
 
       <div class="header-controls">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div id="lang-group" class="lang-switch" role="group" aria-label="Selezione lingua">
           <button type="button" class="ctrl-btn is-active" data-lang="it" aria-pressed="true">IT</button>
           <span class="ctrl-sep" aria-hidden="true">/</span>
           <button type="button" class="ctrl-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -47,17 +160,17 @@
 
   <main id="main">
     <!-- HERO — DIRECTOR'S MONITOR -->
-    <section id="top" class="hero section-border">
+    <section id="top" class="hero section-border" aria-labelledby="hero-heading">
       <div class="container">
         <div class="monitor-bar">
           <div class="rec-indicator">
             <span class="rec-dot" aria-hidden="true"></span>
-            <span data-i18n="hero.recLabel">REC // RED DIGITAL CINEMA · 8K VV · 24.00 FPS</span>
+            <span data-i18n="hero.rec_label">REC // RED DIGITAL CINEMA · 8K VV · 24.00 FPS</span>
           </div>
           <div class="monitor-meta">
             <span id="hero-coords">42.2266° N, 14.3902° E</span>
             <span class="meta-divider" aria-hidden="true">|</span>
-            <span id="timecode" class="tabular">TC 01:04:12:08</span>
+            <span id="timecode" class="tabular" aria-hidden="true">TC 01:04:12:08</span>
           </div>
         </div>
 
@@ -65,22 +178,24 @@
           LANCIANO, IT // STUDIO FONDATO NEL 2017 · B2B FILM PRODUCTION
         </p>
 
-        <h1 class="hero-title">
-          <span data-i18n="hero.headlineLine1">CINEMA INDUSTRIALE</span><br />
-          <span data-i18n="hero.headlineLine2">&amp; COMMERCIALE.</span>
+        <h1 id="hero-heading" class="hero-title">
+          <span data-i18n="hero.headline_1">CINEMA INDUSTRIALE</span><br />
+          <span data-i18n="hero.headline_2">&amp; COMMERCIALE.</span>
         </h1>
 
         <div class="hero-footer">
-          <p class="hero-lead" data-i18n="hero.lead"></p>
+          <p class="hero-lead" data-i18n="hero.body">
+            Produzione video ad alta riservatezza per aziende, industrie, brand internazionali e istituzioni. Un portfolio pubblico volutamente essenziale: proteggiamo proprietà intellettuale, prototipi e strategie industriali sotto stretto NDA.
+          </p>
 
           <div class="hero-actions">
             <button type="button" id="hero-reel-btn" class="btn btn--primary">
               <span aria-hidden="true">▶</span>
-              <span data-i18n="hero.ctaReel">GUARDA REEL</span>
+              <span data-i18n="hero.cta_reel">GUARDA REEL</span>
               <span id="hero-reel-duration" class="btn-meta">[01:45]</span>
             </button>
-            <a id="hero-screener-link" href="mailto:info@alessiopancella.it" class="btn btn--outline">
-              <span data-i18n="hero.ctaScreener">RICHIEDI SCREENER NDA</span>
+            <a id="hero-screener-link" href="mailto:info@alessiopancella.it?subject=Richiesta%20Screener%20Privato%20NDA%20%E2%80%94%20Produzione%20Video%20B2B" class="btn btn--outline">
+              <span data-i18n="hero.cta_screener">RICHIEDI SCREENER NDA</span>
             </a>
           </div>
         </div>
@@ -88,47 +203,124 @@
     </section>
 
     <!-- 01 // SELECTED WORK & NDA ARCHIVE -->
-    <section id="work" class="section section-border">
+    <section id="work" class="section section-border" aria-labelledby="work-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-index" data-i18n="work.index">01 // ARCHIVIO SELEZIONATO &amp; NDA</p>
-          <h2 class="section-title" data-i18n="work.heading">POCHI LAVORI PUBBLICI. MASSIMA RISERVATEZZA.</h2>
+          <h2 id="work-heading" class="section-title" data-i18n="work.heading">POCHI LAVORI PUBBLICI. MASSIMA RISERVATEZZA.</h2>
         </div>
 
         <div class="nda-callout">
           <div class="nda-callout-tag">NDA-FIRST</div>
           <div class="nda-callout-body">
-            <h3 class="nda-callout-title" data-i18n="work.ndaBannerTitle"></h3>
-            <p class="nda-callout-text" data-i18n="work.ndaBannerBody"></p>
+            <h3 class="nda-callout-title" data-i18n="work.nda_title">PERCHÉ IL NOSTRO PORTFOLIO PUBBLICO È LIMITATO</h3>
+            <p class="nda-callout-text" data-i18n="work.body">
+              Oltre l'80% delle nostre produzioni B2B documenta linee produttive proprietarie, prototipi R&amp;D, impianti e strategie commerciali riservate. Non pubblicare questi progetti è una scelta precisa e un valore fondante dello studio: tutelare il vantaggio competitivo e la proprietà intellettuale dei nostri clienti. Su richiesta qualificata condividiamo uno screener privato protetto.
+            </p>
           </div>
         </div>
 
-        <div id="works-list" class="works-list" aria-live="polite"></div>
+        <!-- Pre-rendered for non-JS crawlers & AI agents; enhanced by app.js -->
+        <div id="works-list" class="works-list">
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=GJCEPU8Ogcs" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">01</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">PEINER SYSTEM</span><span>·</span><span>INDUSTRIALE</span><span>·</span><span>2024</span><span>·</span><span>4K · AERIAL + GROUND</span></div>
+              <div class="work-title">Gru a Torre Modello JT50 — Cantiere Lanciano</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+          <div class="work-row work-row--nda">
+            <span class="work-code">02</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="redacted-bar" aria-hidden="true">████████████ S.P.A.</span><span class="sr-only">Cliente riservato sotto NDA</span><span>·</span><span>R&amp;D · AUTOMAZIONE</span><span>·</span><span>2025</span></div>
+              <div class="work-title">Linea Produttiva Prototipale &amp; Brevetti Industriali</div>
+            </div>
+            <span class="work-action">NDA // RISERVATO</span>
+          </div>
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=uPxGODA93ik" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">03</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">GROTTE DEL CAVALLONE</span><span>·</span><span>COMMERCIALE / TURISMO</span><span>·</span><span>2023</span><span>·</span><span>CINEMA GRADE · 24 FPS</span></div>
+              <div class="work-title">Spot Promozionale Territoriale — Abruzzo</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=XUumaSl7ISY" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">04</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">EUROSERVICE</span><span>·</span><span>SPOT TV / BROADCAST</span><span>·</span><span>2021</span><span>·</span><span>BROADCAST MASTER</span></div>
+              <div class="work-title">Campagna Commerciale TV &amp; Digital</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+          <div class="work-row work-row--nda">
+            <span class="work-code">05</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="redacted-bar" aria-hidden="true">████████ GROUP</span><span class="sr-only">Cliente riservato sotto NDA</span><span>·</span><span>CORPORATE / STRATEGIA</span><span>·</span><span>2025</span></div>
+              <div class="work-title">Lancio Impianto Internazionale &amp; Keynote Interno</div>
+            </div>
+            <span class="work-action">NDA // RISERVATO</span>
+          </div>
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=h-PeFMCqEKA" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">06</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">COMUNE DI LANCIANO</span><span>·</span><span>ISTITUZIONALE</span><span>·</span><span>2023</span><span>·</span><span>DOCUMENTARY / REPORTAGE</span></div>
+              <div class="work-title">Servizi Sociali — Reportage Istituzionale</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=qpvivNT4xDY" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">07</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">RE/MAX</span><span>·</span><span>IMMOBILIARE / DRONE</span><span>·</span><span>2022</span><span>·</span><span>DRONE + STABILIZED</span></div>
+              <div class="work-title">Produzione Video Immobiliare &amp; Riprese Aeree</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+          <a class="work-row work-row--interactive" href="https://www.youtube.com/watch?v=b1svLTZBxv8" target="_blank" rel="noopener noreferrer">
+            <span class="work-code">08</span>
+            <div class="work-main">
+              <div class="work-kicker"><span class="work-client">LUIGI FRIOTTO</span><span>·</span><span>VIDEO MUSICALE</span><span>·</span><span>2022</span><span>·</span><span>MUSIC FILM · 24 FPS</span></div>
+              <div class="work-title">Rosmarì — Videoclip Ufficiale</div>
+            </div>
+            <span class="work-action">PLAY VIDEO ↗</span>
+          </a>
+        </div>
 
         <div class="screener-strip">
-          <p class="screener-strip-text" data-i18n="work.screenerStripText"></p>
-          <a id="work-screener-link" href="mailto:info@alessiopancella.it" class="btn btn--primary">
-            <span data-i18n="work.screenerStripCta">RICHIEDI ACCESSO SCREENER PRIVATO →</span>
+          <p class="screener-strip-text" data-i18n="work.screener_text">
+            Vuoi visionare case study industriali rilevanti per il tuo settore?
+          </p>
+          <a id="work-screener-link" href="mailto:info@alessiopancella.it?subject=Richiesta%20Screener%20Privato%20NDA%20%E2%80%94%20Produzione%20Video%20B2B" class="btn btn--primary">
+            <span data-i18n="work.screener_cta">RICHIEDI ACCESSO SCREENER PRIVATO →</span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- 02 // PARTNER — RED DIGITAL CINEMA -->
-    <section id="red-partner" class="section section-border red-section">
+    <section id="red-partner" class="section section-border red-section" aria-labelledby="red-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-index" data-i18n="red.index">02 // HARDWARE &amp; PARTNERSHIP</p>
           <div class="red-title-row">
             <span class="red-badge" data-i18n="red.badge">PARTNER UFFICIALE</span>
-            <h2 class="section-title" data-i18n="red.heading">RED DIGITAL CINEMA.</h2>
+            <h2 id="red-heading" class="section-title" data-i18n="red.heading">RED DIGITAL CINEMA.</h2>
           </div>
         </div>
 
         <div class="red-grid">
           <div class="red-info">
-            <p class="red-lead" data-i18n="red.lead"></p>
-            <dl id="red-specs" class="specs-grid"></dl>
+            <p class="red-lead" data-i18n="red.body">
+              La qualità cinematografica non è un esercizio estetico: è lo standard con cui un'azienda comunica solidità ingegneristica, precisione industriale e autorevolezza sui mercati internazionali. Lavoriamo con ecosistemi RED Digital Cinema per garantire gamma dinamica, fedeltà cromatica e longevità d'archivio 8K RAW.
+            </p>
+            <dl id="red-specs" class="specs-grid">
+              <div class="spec-cell"><dt>SENSORE</dt><dd>8K VV / LARGE FORMAT</dd></div>
+              <div class="spec-cell"><dt>CODEC</dt><dd>REDCODE RAW 16-BIT</dd></div>
+              <div class="spec-cell"><dt>GAMMA DINAMICA</dt><dd>17+ STOPS</dd></div>
+              <div class="spec-cell"><dt>WORKFLOW</dt><dd>CINEMA &amp; BROADCAST</dd></div>
+            </dl>
           </div>
 
           <div class="red-player-card">
@@ -143,12 +335,12 @@
                 </div>
                 <div class="red-frame-center">
                   <div class="red-wordmark" aria-hidden="true">RED</div>
-                  <button type="button" id="red-play-btn" class="play-icon-btn" aria-label="Play RED showcase">
+                  <button type="button" id="red-play-btn" class="play-icon-btn" aria-label="Riproduci showcase RED Digital Cinema">
                     <span class="play-triangle" aria-hidden="true"></span>
                   </button>
                 </div>
                 <div class="red-frame-bottom">
-                  <span data-i18n="red.videoCaption">PARTNER RED DIGITAL CAMERA — SHOWCASE</span>
+                  <span data-i18n="red.video_caption">PARTNER RED DIGITAL CAMERA — SHOWCASE</span>
                 </div>
               </div>
             </div>
@@ -158,49 +350,110 @@
     </section>
 
     <!-- 03 // CONFIDENTIALITY PROTOCOL -->
-    <section id="protocol" class="section section-border">
+    <section id="protocol" class="section section-border" aria-labelledby="protocol-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-index" data-i18n="protocol.index">03 // PROTOCOLLO DI RISERVATEZZA</p>
-          <h2 class="section-title" data-i18n="protocol.heading">PROGETTATO PER TUTELARE LA TUA IP.</h2>
+          <h2 id="protocol-heading" class="section-title" data-i18n="protocol.heading">PROGETTATO PER TUTELARE LA TUA IP.</h2>
         </div>
 
-        <div id="protocol-grid" class="protocol-grid"></div>
+        <div id="protocol-grid" class="protocol-grid">
+          <article class="protocol-card">
+            <div class="protocol-num">01 // PROTOCOL</div>
+            <h3 class="protocol-title">NDA PREVENTIVO</h3>
+            <p class="protocol-body">Sottoscriviamo accordi di non divulgazione prima ancora del sopralluogo tecnico o della condivisione dei brief industriali.</p>
+          </article>
+          <article class="protocol-card">
+            <div class="protocol-num">02 // PROTOCOL</div>
+            <h3 class="protocol-title">ARCHIVIAZIONE &amp; CONSEGNA SICURA</h3>
+            <p class="protocol-body">Gestione controllata dei girati RAW su supporti dedicati e consegna cifrata o fisica off-line su richiesta dell'azienda.</p>
+          </article>
+          <article class="protocol-card">
+            <div class="protocol-num">03 // PROTOCOL</div>
+            <h3 class="protocol-title">ZERO DIVULGAZIONE NON AUTORIZZATA</h3>
+            <p class="protocol-body">Nessun frame, backstage o nome cliente viene pubblicato su web o social senza autorizzazione scritta esplicita.</p>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- 04 // CAPABILITIES & STUDIO -->
-    <section id="capabilities" class="section section-border">
+    <section id="capabilities" class="section section-border" aria-labelledby="capabilities-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-index" data-i18n="capabilities.index">04 // CAPACITÀ &amp; STUDIO</p>
-          <h2 class="section-title" data-i18n="capabilities.heading">PRODUZIONE B2B END-TO-END.</h2>
+          <h2 id="capabilities-heading" class="section-title" data-i18n="capabilities.heading">PRODUZIONE B2B END-TO-END.</h2>
         </div>
 
         <div class="cap-layout">
           <div class="cap-col">
-            <h3 class="sub-label" data-i18n="capabilities.servicesTitle">AMBITI DI PRODUZIONE</h3>
-            <ul id="services-list" class="services-list"></ul>
+            <h3 class="sub-label" data-i18n="capabilities.services_title">AMBITI DI PRODUZIONE</h3>
+            <ul id="services-list" class="services-list">
+              <li class="service-item">
+                <span class="service-code">A/</span>
+                <div>
+                  <h4 class="service-name">Film Industriali &amp; Corporate</h4>
+                  <p class="service-desc">Racconto di processi produttivi, impianti, R&amp;D, bilanci di sostenibilità e identità aziendale.</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <span class="service-code">B/</span>
+                <div>
+                  <h4 class="service-name">Spot Commerciali &amp; Broadcast</h4>
+                  <p class="service-desc">Campagne TV, digital e social ad alto impatto visivo per brand nazionali e internazionali.</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <span class="service-code">C/</span>
+                <div>
+                  <h4 class="service-name">Riprese Aeree, Drone &amp; Immobiliare</h4>
+                  <p class="service-desc">Documentazione di cantieri, infrastrutture, poli logistici e architetture complesse.</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <span class="service-code">D/</span>
+                <div>
+                  <h4 class="service-name">Istituzioni, Eventi &amp; Live Streaming</h4>
+                  <p class="service-desc">Copertura congressuale, keynote, documentari istituzionali e regie multicamera.</p>
+                </div>
+              </li>
+              <li class="service-item">
+                <span class="service-code">E/</span>
+                <div>
+                  <h4 class="service-name">Videoclip Musicali &amp; Motion</h4>
+                  <p class="service-desc">Direzione cinematografica per artisti, produzioni musicali e animazioni brand.</p>
+                </div>
+              </li>
+            </ul>
           </div>
 
           <div class="cap-col cap-col--bio">
-            <h3 class="sub-label" data-i18n="capabilities.bioTitle">LO STUDIO — ALESSIO PANCELLA</h3>
-            <div id="bio-paragraphs" class="bio-paragraphs"></div>
-            <dl id="studio-stats" class="stats-row"></dl>
+            <h3 class="sub-label" data-i18n="capabilities.bio_title">LO STUDIO — ALESSIO PANCELLA</h3>
+            <div id="bio-paragraphs" class="bio-paragraphs">
+              <p>Nato a Lanciano nel 1984, sono un direttore della fotografia e videomaker con una solida esperienza nella comunicazione visiva. Dal 2017 guido il mio studio a Lanciano (CH), affiancando imprese, industrie e istituzioni nella produzione di contenuti cinematografici su misura.</p>
+              <p>In costante aggiornamento tecnologico e cinematografico, collaboro con brand internazionali, amministrazioni comunali, università, enti e fondazioni, trasformando processi complessi e identità aziendali in immagini rigorose e riconoscibili.</p>
+            </div>
+            <dl id="studio-stats" class="stats-row">
+              <div class="stat-cell"><dt>2017</dt><dd>STUDIO FONDATO</dd></div>
+              <div class="stat-cell"><dt>RED 8K</dt><dd>STANDARD CINEMA</dd></div>
+              <div class="stat-cell"><dt>NDA</dt><dd>APPROCCIO IP-FIRST</dd></div>
+            </dl>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 05 // DIRECT CONTACT (ZERO FORMS) -->
-    <section id="contact" class="section section-border">
+    <section id="contact" class="section section-border" aria-labelledby="contact-heading">
       <div class="container">
         <div class="section-head">
           <p class="section-index" data-i18n="contact.index">05 // CONTATTO DIRETTO</p>
-          <h2 class="section-title" data-i18n="contact.heading">NESSUN FORM. PARLIAMO SUBITO.</h2>
+          <h2 id="contact-heading" class="section-title" data-i18n="contact.heading">NESSUN FORM. PARLIAMO SUBITO.</h2>
         </div>
 
-        <p class="contact-lead" data-i18n="contact.lead"></p>
+        <p class="contact-lead" data-i18n="contact.body">
+          Nessun modulo di tracciamento, nessun intermediario. Contattaci direttamente via email, telefono o WhatsApp per discutere una produzione B2B o richiedere l'accesso allo screener privato NDA.
+        </p>
 
         <div class="email-hero-block">
           <a id="contact-email-link" href="mailto:info@alessiopancella.it" class="email-giant">
@@ -208,39 +461,40 @@
           </a>
           <div class="email-actions">
             <button type="button" id="copy-email-btn" class="btn btn--outline">
-              <span data-i18n="contact.copyEmail">COPIA EMAIL</span>
+              <span data-i18n="contact.copy_email">COPIA EMAIL</span>
             </button>
-            <a id="mailto-project-btn" href="mailto:info@alessiopancella.it" class="btn btn--primary">
-              <span data-i18n="contact.mailtoProject">NUOVO PROGETTO B2B ↗</span>
+            <span id="copy-status-sr" class="sr-only" role="status" aria-live="polite"></span>
+            <a id="mailto-project-btn" href="mailto:info@alessiopancella.it?subject=Richiesta%20Produzione%20Video%20B2B" class="btn btn--primary">
+              <span data-i18n="contact.mailto_project">NUOVO PROGETTO B2B ↗</span>
             </a>
-            <a id="mailto-screener-btn" href="mailto:info@alessiopancella.it" class="btn btn--outline">
-              <span data-i18n="contact.mailtoScreener">RICHIEDI SCREENER NDA ↗</span>
+            <a id="mailto-screener-btn" href="mailto:info@alessiopancella.it?subject=Richiesta%20Screener%20Privato%20NDA%20%E2%80%94%20Produzione%20Video%20B2B" class="btn btn--outline">
+              <span data-i18n="contact.mailto_screener">RICHIEDI SCREENER NDA ↗</span>
             </a>
           </div>
         </div>
 
-        <div class="contact-grid">
+        <address class="contact-grid">
           <div class="contact-card">
-            <div class="contact-card-label" data-i18n="contact.phoneLabel">STUDIO</div>
+            <div class="contact-card-label" data-i18n="contact.phone_label">STUDIO</div>
             <a id="contact-landline" href="tel:+390872660011" class="contact-card-value">+39 0872 66 00 11</a>
           </div>
           <div class="contact-card">
-            <div class="contact-card-label" data-i18n="contact.mobileLabel">CELLULARE / WHATSAPP</div>
+            <div class="contact-card-label" data-i18n="contact.mobile_label">CELLULARE / WHATSAPP</div>
             <a id="contact-mobile" href="tel:+393505311018" class="contact-card-value">+39 350 531 1018</a>
-            <a id="contact-whatsapp" href="https://wa.me/393505311018" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.whatsappCta">
+            <a id="contact-whatsapp" href="https://wa.me/393505311018" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.whatsapp_cta">
               APRI WHATSAPP ↗
             </a>
           </div>
           <div class="contact-card">
-            <div class="contact-card-label" data-i18n="contact.locationLabel">SEDE OPERATIVA</div>
+            <div class="contact-card-label" data-i18n="contact.location_label">SEDE OPERATIVA</div>
             <div id="contact-address" class="contact-card-value contact-card-value--sm">
               Via Mario Bianco, 7 — 66034 Lanciano (CH), Italy
             </div>
-            <a id="contact-maps" href="#" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.mapsCta">
+            <a id="contact-maps" href="https://maps.google.com/?q=Via+Mario+Bianco+7,+66034+Lanciano+CH,+Italy" target="_blank" rel="noopener noreferrer" class="contact-card-sub" data-i18n="contact.maps_cta">
               APRI SU GOOGLE MAPS ↗
             </a>
           </div>
-        </div>
+        </address>
       </div>
     </section>
   </main>
@@ -250,22 +504,24 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-block">
-          <h3 class="footer-label" data-i18n="footer.legalHeading">DATI LEGALI &amp; AZIENDALI</h3>
-          <p class="footer-text">
+          <h2 class="footer-label" data-i18n="footer.legal_heading">DATI LEGALI &amp; AZIENDALI</h2>
+          <address class="footer-text">
             <strong id="footer-brand">ALESSIO PANCELLA</strong><br />
             <span id="footer-address">Via Mario Bianco, 7 — 66034 Lanciano (CH), Italy</span><br />
-            <span data-i18n="footer.pivaLabel">P.IVA</span>: <span id="footer-piva"></span>
+            <span data-i18n="footer.piva_label">P.IVA</span>: <span id="footer-piva">IT00000000000 [INSERIRE P.IVA]</span>
             <span id="footer-pec-wrap" hidden><br />PEC: <span id="footer-pec"></span></span>
+          </address>
+        </div>
+
+        <div class="footer-block">
+          <h2 class="footer-label" data-i18n="footer.cookie_heading">ZERO-COOKIE &amp; PRIVACY</h2>
+          <p class="footer-text" data-i18n="footer.body">
+            Questo sito non utilizza cookie di profilazione, analitici né tecnici di terze parti, non impiega strumenti di tracciamento e non salva dati sul dispositivo del visitatore (conforme alle Linee Guida del Garante Privacy). I video YouTube incorporati utilizzano il dominio privacy-enhanced youtube-nocookie.com e vengono caricati esclusivamente dopo un click esplicito dell'utente.
           </p>
         </div>
 
         <div class="footer-block">
-          <h3 class="footer-label" data-i18n="footer.cookieHeading">ZERO-COOKIE &amp; PRIVACY</h3>
-          <p class="footer-text" data-i18n="footer.cookieDisclaimer"></p>
-        </div>
-
-        <div class="footer-block">
-          <h3 class="footer-label" data-i18n="footer.channelsHeading">CANALI</h3>
+          <h2 class="footer-label" data-i18n="footer.channels_heading">CANALI</h2>
           <ul class="footer-links">
             <li>
               <a id="footer-youtube" href="https://www.youtube.com/@AlessioPancella" target="_blank" rel="noopener noreferrer">
@@ -279,8 +535,10 @@
             </li>
           </ul>
           <div class="private-events-slot">
-            <span class="private-events-label" data-i18n="footer.privateEventsLabel"></span>
-            <span id="private-events-target"></span>
+            <span class="private-events-label" data-i18n="footer.private_events_label">Cerchi Wedding o Eventi Privati?</span>
+            <span id="private-events-target">
+              <span class="mono-dim">Sito dedicato Eventi Privati — In arrivo</span>
+            </span>
           </div>
         </div>
       </div>
@@ -302,7 +560,7 @@
         </div>
         <div class="modal-actions">
           <a id="video-modal-external" href="#" target="_blank" rel="noopener noreferrer" class="ctrl-btn">
-            <span data-i18n="modal.openYoutube">APRI SU YOUTUBE ↗</span>
+            <span data-i18n="modal.open_youtube">APRI SU YOUTUBE ↗</span>
           </a>
           <form method="dialog">
             <button type="submit" class="ctrl-btn ctrl-btn--invert" autofocus data-i18n="modal.close">
@@ -315,7 +573,6 @@
     </div>
   </dialog>
 
-  <script src="content.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

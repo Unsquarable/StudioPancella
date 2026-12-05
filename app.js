@@ -1,13 +1,16 @@
 (() => {
   "use strict";
 
-  const data = window.SITE_CONTENT;
-  if (!data) return;
-
   // Strictly in-memory state (zero cookies, zero localStorage)
   let currentLang = "it";
   let currentScheme = "dark";
   let redVideoLoaded = false;
+
+  const state = {
+    studio: null,
+    works: [],
+    i18n: { it: null, en: null },
+  };
 
   const metaColorScheme = document.querySelector('meta[name="color-scheme"]');
   const invertBtn = document.getElementById("invert-btn");
@@ -17,13 +20,73 @@
   const modalMeta = document.getElementById("video-modal-meta");
   const modalExternal = document.getElementById("video-modal-external");
   const modalFrameHost = document.getElementById("video-modal-frame-host");
+  const copyStatusSr = document.getElementById("copy-status-sr");
 
-  function getNested(obj, path) {
-    return path.split(".").reduce((acc, key) => (acc ? acc[key] : undefined), obj);
+  // --------------------------------------------------------------------------
+  // ZERO-DEPENDENCY MARKDOWN SECTION PARSER (content/*.md)
+  // Parses ## Heading sections into { kv: {}, list: [], paragraphs: [] }
+  // --------------------------------------------------------------------------
+  function parseMarkdownSections(md) {
+    const clean = md.replace(/<!--[\s\S]*?-->/g, "");
+    const sections = {};
+    let currentKey = null;
+    let paraBuf = [];
+
+    const flushPara = () => {
+      if (currentKey && paraBuf.length) {
+        sections[currentKey].paragraphs.push(paraBuf.join(" ").trim());
+        paraBuf = [];
+      }
+    };
+
+    for (const rawLine of clean.split(/\r?\n/)) {
+      const line = rawLine.trim();
+      if (line.startsWith("# ") && !line.startsWith("## ")) continue;
+
+      if (line.startsWith("## ")) {
+        flushPara();
+        currentKey = line
+          .slice(3)
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, "_");
+        sections[currentKey] = { kv: {}, list: [], paragraphs: [] };
+        continue;
+      }
+
+      if (!currentKey) continue;
+
+      if (!line) {
+        flushPara();
+        continue;
+      }
+
+      if (line.startsWith("- ")) {
+        flushPara();
+        const body = line.slice(2).trim();
+        const kvMatch = body.match(/^([a-z0-9_]+):(?:\s*(.*))?$/i);
+        if (kvMatch) {
+          sections[currentKey].kv[kvMatch[1].trim()] = (kvMatch[2] || "").trim();
+        } else if (body.includes("|")) {
+          sections[currentKey].list.push(body.split("|").map((s) => s.trim()));
+        }
+      } else {
+        paraBuf.push(line);
+      }
+    }
+    flushPara();
+    return sections;
+  }
+
+  async function loadMarkdown(path) {
+    const res = await fetch(path, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`Failed to load ${path}: ${res.status}`);
+    return parseMarkdownSections(await res.text());
   }
 
   function buildMailto(subject) {
-    return `mailto:${data.studio.email}?subject=${encodeURIComponent(subject)}`;
+    const email = state.studio?.email || "info@alessiopancella.it";
+    return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
   }
 
   function buildYoutubeEmbedUrl(id) {
@@ -36,60 +99,88 @@
   }
 
   // --------------------------------------------------------------------------
-  // RENDER STATIC STUDIO FIELDS
+  // HYDRATE STUDIO SETTINGS FROM content/studio.md
   // --------------------------------------------------------------------------
   function hydrateStudioFields() {
-    const s = data.studio;
+    const s = state.studio;
+    if (!s) return;
+
     document.getElementById("brand-name").textContent = s.brand;
     document.getElementById("hero-coords").textContent = s.coordinates;
-    document.getElementById("hero-reel-duration").textContent = `[${s.heroReelDuration}]`;
+    document.getElementById("hero-reel-duration").textContent = `[${s.hero_reel_duration}]`;
 
     const emailLink = document.getElementById("contact-email-link");
     emailLink.textContent = s.email;
     emailLink.href = `mailto:${s.email}`;
 
     const landline = document.getElementById("contact-landline");
-    landline.textContent = s.phoneLandline;
-    landline.href = s.phoneLandlineHref;
+    landline.textContent = s.phone_landline;
+    landline.href = s.phone_landline_href;
 
     const mobile = document.getElementById("contact-mobile");
-    mobile.textContent = s.phoneMobile;
-    mobile.href = s.phoneMobileHref;
+    mobile.textContent = s.phone_mobile;
+    mobile.href = s.phone_mobile_href;
 
-    document.getElementById("contact-whatsapp").href = s.whatsappHref;
-    document.getElementById("contact-address").textContent = s.addressLine;
-    document.getElementById("contact-maps").href = s.mapsHref;
+    document.getElementById("contact-whatsapp").href = s.whatsapp_href;
+    document.getElementById("contact-address").textContent = s.address;
+    document.getElementById("contact-maps").href = s.maps_href;
 
     document.getElementById("footer-brand").textContent = s.brand;
-    document.getElementById("footer-address").textContent = s.addressLine;
+    document.getElementById("footer-address").textContent = s.address;
     document.getElementById("footer-piva").textContent = s.piva;
 
     const pecWrap = document.getElementById("footer-pec-wrap");
     if (s.pec && s.pec.trim()) {
       document.getElementById("footer-pec").textContent = s.pec;
       pecWrap.hidden = false;
+    } else {
+      pecWrap.hidden = true;
     }
 
-    document.getElementById("footer-youtube").href = s.youtubeHref;
-    document.getElementById("footer-linkedin").href = s.linkedinHref;
+    document.getElementById("footer-youtube").href = s.youtube_href;
+    document.getElementById("footer-linkedin").href = s.linkedin_href;
   }
 
   // --------------------------------------------------------------------------
-  // RENDER LANGUAGE-DEPENDENT CONTENT
+  // RENDER LANGUAGE FROM content/{lang}.md
   // --------------------------------------------------------------------------
+  function getField(secMap, path) {
+    const [section, key] = path.split(".");
+    const sec = secMap[section];
+    if (!sec) return undefined;
+    if (key === "body") return sec.paragraphs.join(" ");
+    return sec.kv[key];
+  }
+
   function renderLanguage(lang) {
+    const t = state.i18n[lang];
+    if (!t) return;
+
     currentLang = lang;
-    const t = data.i18n[lang];
     document.documentElement.lang = lang;
-    document.title = t.pageTitle;
+    if (t.meta?.kv.page_title) document.title = t.meta.kv.page_title;
 
     const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) metaDesc.setAttribute("content", t.metaDescription);
+    if (metaDesc && t.meta?.kv.meta_description) {
+      metaDesc.setAttribute("content", t.meta.kv.meta_description);
+    }
+
+    // Localized ARIA labels
+    if (t.nav?.kv.aria_primary) {
+      document.getElementById("primary-nav").setAttribute("aria-label", t.nav.kv.aria_primary);
+    }
+    if (t.nav?.kv.aria_language) {
+      document.getElementById("lang-group").setAttribute("aria-label", t.nav.kv.aria_language);
+    }
+    const redPlayBtn = document.getElementById("red-play-btn");
+    if (redPlayBtn && t.red?.kv.aria_play) {
+      redPlayBtn.setAttribute("aria-label", t.red.kv.aria_play);
+    }
 
     // Simple text bindings
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const value = getNested(t, el.dataset.i18n);
-      if (typeof value === "string") {
+      const value = getField(t, el.dataset.i18n);
+      if (typeof value === "string" && value.length > 0) {
         el.textContent = value;
       }
     });
@@ -101,36 +192,38 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    // Mailto links with localized subject lines
-    const screenerMailto = buildMailto(t.hero.ctaScreenerSubject);
+    // Localized mailto links
+    const screenerMailto = buildMailto(t.hero.kv.cta_screener_subject);
     document.getElementById("hero-screener-link").href = screenerMailto;
     document.getElementById("work-screener-link").href = screenerMailto;
     document.getElementById("mailto-screener-btn").href = screenerMailto;
-    document.getElementById("mailto-project-btn").href = buildMailto(t.contact.mailtoProjectSubject);
+    document.getElementById("mailto-project-btn").href = buildMailto(
+      t.contact.kv.mailto_project_subject
+    );
 
-    // Render works list
+    // Render works
     renderWorks(t);
 
     // Render RED specs
     const specsEl = document.getElementById("red-specs");
     specsEl.innerHTML = "";
-    t.red.specs.forEach((spec) => {
+    (t.red_specs?.list || []).forEach(([label, value]) => {
       const cell = document.createElement("div");
       cell.className = "spec-cell";
-      cell.innerHTML = `<dt>${escapeHtml(spec.label)}</dt><dd>${escapeHtml(spec.value)}</dd>`;
+      cell.innerHTML = `<dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd>`;
       specsEl.appendChild(cell);
     });
 
     // Render NDA protocol pillars
     const protoEl = document.getElementById("protocol-grid");
     protoEl.innerHTML = "";
-    t.protocol.pillars.forEach((p) => {
+    (t.protocol_pillars?.list || []).forEach(([num, title, body]) => {
       const card = document.createElement("article");
       card.className = "protocol-card";
       card.innerHTML = `
-        <div class="protocol-num">${escapeHtml(p.num)} // PROTOCOL</div>
-        <h3 class="protocol-title">${escapeHtml(p.title)}</h3>
-        <p class="protocol-body">${escapeHtml(p.body)}</p>
+        <div class="protocol-num">${escapeHtml(num)} // PROTOCOL</div>
+        <h3 class="protocol-title">${escapeHtml(title)}</h3>
+        <p class="protocol-body">${escapeHtml(body)}</p>
       `;
       protoEl.appendChild(card);
     });
@@ -138,14 +231,14 @@
     // Render services
     const servicesEl = document.getElementById("services-list");
     servicesEl.innerHTML = "";
-    t.capabilities.services.forEach((srv) => {
+    (t.services?.list || []).forEach(([code, name, desc]) => {
       const li = document.createElement("li");
       li.className = "service-item";
       li.innerHTML = `
-        <span class="service-code">${escapeHtml(srv.code)}/</span>
+        <span class="service-code">${escapeHtml(code)}/</span>
         <div>
-          <h4 class="service-name">${escapeHtml(srv.name)}</h4>
-          <p class="service-desc">${escapeHtml(srv.desc)}</p>
+          <h4 class="service-name">${escapeHtml(name)}</h4>
+          <p class="service-desc">${escapeHtml(desc)}</p>
         </div>
       `;
       servicesEl.appendChild(li);
@@ -154,7 +247,7 @@
     // Render bio paragraphs
     const bioEl = document.getElementById("bio-paragraphs");
     bioEl.innerHTML = "";
-    t.capabilities.bioParagraphs.forEach((para) => {
+    (t.bio?.paragraphs || []).forEach((para) => {
       const p = document.createElement("p");
       p.textContent = para;
       bioEl.appendChild(p);
@@ -163,19 +256,19 @@
     // Render studio stats
     const statsEl = document.getElementById("studio-stats");
     statsEl.innerHTML = "";
-    t.capabilities.stats.forEach((st) => {
+    (t.stats?.list || []).forEach(([value, label]) => {
       const cell = document.createElement("div");
       cell.className = "stat-cell";
-      cell.innerHTML = `<dt>${escapeHtml(st.value)}</dt><dd>${escapeHtml(st.label)}</dd>`;
+      cell.innerHTML = `<dt>${escapeHtml(value)}</dt><dd>${escapeHtml(label)}</dd>`;
       statsEl.appendChild(cell);
     });
 
     // Render private events footer slot
     const peTarget = document.getElementById("private-events-target");
-    if (data.studio.privateEventsHref) {
-      peTarget.innerHTML = `<a href="${escapeAttr(data.studio.privateEventsHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.footer.privateEventsLink)}</a>`;
+    if (state.studio?.private_events_href) {
+      peTarget.innerHTML = `<a href="${escapeAttr(state.studio.private_events_href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.footer.kv.private_events_link)}</a>`;
     } else {
-      peTarget.innerHTML = `<span class="mono-dim">${escapeHtml(t.footer.privateEventsSoon)}</span>`;
+      peTarget.innerHTML = `<span class="mono-dim">${escapeHtml(t.footer.kv.private_events_soon)}</span>`;
     }
   }
 
@@ -183,9 +276,9 @@
     const list = document.getElementById("works-list");
     list.innerHTML = "";
 
-    data.works.forEach((item) => {
-      const title = item.title[currentLang] || item.title.it;
-      const category = item.category[currentLang] || item.category.it;
+    state.works.forEach((item) => {
+      const title = currentLang === "en" ? item.titleEn : item.titleIt;
+      const category = currentLang === "en" ? item.categoryEn : item.categoryIt;
 
       if (item.type === "nda") {
         const row = document.createElement("div");
@@ -194,7 +287,8 @@
           <span class="work-code">${escapeHtml(item.code)}</span>
           <div class="work-main">
             <div class="work-kicker">
-              <span class="redacted-bar" aria-label="Redacted client">${escapeHtml(item.redactedClient)}</span>
+              <span class="redacted-bar" aria-hidden="true">${escapeHtml(item.client)}</span>
+              <span class="sr-only">${escapeHtml(t.work.kv.redacted_sr)}</span>
               <span>·</span>
               <span>${escapeHtml(category)}</span>
               <span>·</span>
@@ -202,7 +296,7 @@
             </div>
             <div class="work-title">${escapeHtml(title)}</div>
           </div>
-          <span class="work-action">${escapeHtml(t.work.actionNda)}</span>
+          <span class="work-action">${escapeHtml(t.work.kv.action_nda)}</span>
         `;
         list.appendChild(row);
         return;
@@ -211,7 +305,7 @@
       if (item.type === "link") {
         const a = document.createElement("a");
         a.className = "work-row work-row--interactive";
-        a.href = item.url;
+        a.href = item.target;
         a.target = "_blank";
         a.rel = "noopener noreferrer";
         a.innerHTML = `
@@ -228,13 +322,12 @@
             </div>
             <div class="work-title">${escapeHtml(title)}</div>
           </div>
-          <span class="work-action">${escapeHtml(t.work.actionLink)}</span>
+          <span class="work-action">${escapeHtml(t.work.kv.action_link)}</span>
         `;
         list.appendChild(a);
         return;
       }
 
-      // Default: click-to-load video modal
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "work-row work-row--interactive";
@@ -252,11 +345,11 @@
           </div>
           <div class="work-title">${escapeHtml(title)}</div>
         </div>
-        <span class="work-action">${escapeHtml(t.work.actionVideo)}</span>
+        <span class="work-action">${escapeHtml(t.work.kv.action_video)}</span>
       `;
       btn.addEventListener("click", () => {
         openVideoModal({
-          youtubeId: item.youtubeId,
+          youtubeId: item.target,
           title: `${item.client} — ${title}`,
           meta: `${item.code} // ${category} · ${item.year}`,
         });
@@ -286,13 +379,11 @@
     modal.showModal();
   }
 
-  // Stop playback and clear iframe on close
   modal.addEventListener("close", () => {
     modalFrameHost.innerHTML = "";
     modal.returnValue = "";
   });
 
-  // Fallback light-dismiss for browsers without native <dialog closedby="any">
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const isOutside = (e, dialog) => {
       const r = dialog.getBoundingClientRect();
@@ -314,24 +405,25 @@
     });
   }
 
-  // Hero reel button
   document.getElementById("hero-reel-btn").addEventListener("click", () => {
-    const t = data.i18n[currentLang];
+    const id = state.studio?.hero_reel_youtube_id || "KS73equomm0";
+    const brand = state.studio?.brand || "ALESSIO PANCELLA";
+    const label = state.i18n[currentLang]?.hero?.kv.cta_reel || "REEL";
     openVideoModal({
-      youtubeId: data.studio.heroReelYoutubeId,
-      title: `${data.studio.brand} — ${t.hero.ctaReel}`,
+      youtubeId: id,
+      title: `${brand} — ${label}`,
       meta: "SHOWREEL // RED DIGITAL CINEMA",
     });
   });
 
-  // Inline RED partner click-to-load showcase
   document.getElementById("red-play-btn").addEventListener("click", () => {
     if (redVideoLoaded) return;
     redVideoLoaded = true;
+    const id = state.studio?.red_partner_youtube_id || "KS73equomm0";
     const slot = document.getElementById("red-player-slot");
     slot.innerHTML = "";
     const iframe = document.createElement("iframe");
-    iframe.src = buildYoutubeEmbedUrl(data.studio.redPartnerYoutubeId);
+    iframe.src = buildYoutubeEmbedUrl(id);
     iframe.title = "Partner RED Digital Cinema Showcase";
     iframe.allow =
       "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
@@ -361,25 +453,28 @@
   });
 
   // --------------------------------------------------------------------------
-  // ONE-CLICK EMAIL COPY
+  // ONE-CLICK EMAIL COPY (with screen-reader status announcement)
   // --------------------------------------------------------------------------
   const copyEmailBtn = document.getElementById("copy-email-btn");
   copyEmailBtn.addEventListener("click", async () => {
-    const t = data.i18n[currentLang];
+    const email = state.studio?.email || "info@alessiopancella.it";
+    const t = state.i18n[currentLang]?.contact?.kv;
     const span = copyEmailBtn.querySelector("span");
     try {
-      await navigator.clipboard.writeText(data.studio.email);
-      span.textContent = t.contact.copied;
+      await navigator.clipboard.writeText(email);
+      span.textContent = t?.copied || "COPIATA ✓";
+      copyStatusSr.textContent = t?.copied_sr || "Email copiata";
       setTimeout(() => {
-        span.textContent = data.i18n[currentLang].contact.copyEmail;
+        span.textContent = state.i18n[currentLang]?.contact?.kv.copy_email || "COPIA EMAIL";
+        copyStatusSr.textContent = "";
       }, 1800);
     } catch {
-      window.location.href = `mailto:${data.studio.email}`;
+      window.location.href = `mailto:${email}`;
     }
   });
 
   // --------------------------------------------------------------------------
-  // LIVE 24FPS TIMECODE TICKER (Respects prefers-reduced-motion)
+  // LIVE 24FPS TIMECODE TICKER (Decorative; respects prefers-reduced-motion)
   // --------------------------------------------------------------------------
   const tcEl = document.getElementById("timecode");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -399,7 +494,7 @@
   }
 
   // --------------------------------------------------------------------------
-  // HELPERS
+  // HELPERS & BOOT
   // --------------------------------------------------------------------------
   function escapeHtml(str) {
     return String(str)
@@ -414,7 +509,37 @@
     return escapeHtml(str);
   }
 
-  // Boot
-  hydrateStudioFields();
-  renderLanguage("it");
+  async function init() {
+    try {
+      const [studioSec, itSec, enSec] = await Promise.all([
+        loadMarkdown("content/studio.md"),
+        loadMarkdown("content/it.md"),
+        loadMarkdown("content/en.md"),
+      ]);
+
+      state.studio = studioSec.info?.kv || {};
+      state.works = (studioSec.works?.list || []).map((row) => ({
+        code: row[0] || "",
+        type: (row[1] || "video").toLowerCase(),
+        client: row[2] || "",
+        year: row[3] || "",
+        meta: row[4] || "",
+        target: row[5] || "",
+        categoryIt: row[6] || "",
+        categoryEn: row[7] || row[6] || "",
+        titleIt: row[8] || "",
+        titleEn: row[9] || row[8] || "",
+      }));
+      state.i18n.it = itSec;
+      state.i18n.en = enSec;
+
+      hydrateStudioFields();
+      renderLanguage("it");
+    } catch (err) {
+      // Pre-rendered Italian HTML in index.html remains intact as fallback
+      console.error("Failed to load Markdown content:", err);
+    }
+  }
+
+  init();
 })();
