@@ -76,6 +76,41 @@ Scrivi qui il paragrafo introduttivo che appare sotto il titolo principale.
 
 ---
 
+### 4. Come migliorare o aggiornare la Galleria Foto e la Galleria Video
+
+#### Galleria Foto (`eventi/photos/` + `eventi/content/studio.md`)
+1. **Prepara l'immagine** (consigliato per velocità e nitidezza):
+   - Formato **`.jpg`** o **`.webp`**, orientamento verticale **4:5** (o quadrato), lato lungo max **1400–1600 px** e peso ideale sotto **250–350 KB**.
+   - Usa nomi file semplici senza spazi né accenti (es. `matrimonio-trabocchi-01.jpg`).
+2. **Carica la foto su GitHub:**
+   - Entra nella cartella **`eventi/photos/`** → clicca **Add file → Upload files** → trascina le foto → **Commit changes**.
+3. **Collegala nella galleria:**
+   - Apri [`eventi/content/studio.md`](eventi/content/studio.md) sotto **`## Photos`** e aggiungi (o sostituisci/riordina) una riga con 6 campi separati da `|`:
+   ```markdown
+   - matrimonio-trabocchi-01.jpg | https://www.instagram.com/alessiopancellavideo/ | Matrimonio | Wedding | Tramonto sulla Costa dei Trabocchi | Sunset on the Costa dei Trabocchi
+   ```
+   - Per **rimuovere** una foto dalla galleria, cancella semplicemente la sua riga da `## Photos`.
+   - Per **cambiare ordine**, sposta la riga più in alto o più in basso.
+   - *Consiglio estetico:* su desktop la griglia è a **3 colonne** (e a 2 su tablet), quindi **6 o 9 foto** riempiono la griglia in modo perfettamente simmetrico.
+
+#### Galleria Video — Sito Eventi Privati (`eventi/content/studio.md`)
+1. Carica il video su YouTube (pubblico o *Non in elenco / Unlisted*) e copia l'ID dopo `v=` (es. `n7niC-Kxykw`).
+2. Apri [`eventi/content/studio.md`](eventi/content/studio.md):
+   - Per cambiare il video del pulsante principale in Hero, aggiorna `hero_film_youtube_id:`.
+   - Per aggiungere, sostituire o riordinare i film nella galleria, modifica le righe sotto **`## Films`** (8 campi separati da `|`):
+   ```markdown
+   - 08 | ID_YOUTUBE | MATRIMONIO | WEDDING FILM | Costa dei Trabocchi, Abruzzo | Titolo in Italiano | English Title | 2026
+   ```
+   - *Consiglio estetico:* **6 o 9 video** mantengono la griglia perfettamente bilanciata.
+
+#### Galleria Video — Sito B2B (`content/studio.md`)
+- Apri [`content/studio.md`](content/studio.md) e aggiorna:
+  - `hero_reel_youtube_id:` e `hero_reel_duration:` per lo showreel principale.
+  - `red_partner_youtube_id:` per il video nella sezione **RED Digital Cinema**.
+  - **`## Works`** per aggiungere nuovi lavori `video`, link a siti cliente (`link`) o progetti riservati (`nda`).
+
+---
+
 ## Pubblicazione su GitHub Pages
 
 1. Apri **Settings → Pages** nel repository GitHub.

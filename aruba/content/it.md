@@ -15,6 +15,7 @@ Modifica liberamente i testi dopo i due punti (`:`) o i paragrafi sotto i titoli
 - protocol: PROTOCOLLO NDA
 - capabilities: CAPACITÀ
 - contact: CONTATTI
+- private_events: EVENTI PRIVATI ↗
 - invert: INVERT
 
 ## Hero

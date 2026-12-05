@@ -139,6 +139,12 @@
 
     document.getElementById("footer-youtube").href = s.youtube_href;
     document.getElementById("footer-linkedin").href = s.linkedin_href;
+
+    const peHref = s.private_events_href || "eventi/";
+    const navPe = document.getElementById("nav-private-events");
+    if (navPe) navPe.href = peHref;
+    const footerMenuPe = document.getElementById("footer-menu-private-events");
+    if (footerMenuPe) footerMenuPe.href = peHref;
   }
 
   // --------------------------------------------------------------------------

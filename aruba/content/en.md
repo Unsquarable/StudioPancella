@@ -15,6 +15,7 @@ Edit any text after the colon (`:`) or paragraphs under the headings (`##`) dire
 - protocol: NDA PROTOCOL
 - capabilities: CAPABILITIES
 - contact: CONTACT
+- private_events: PRIVATE EVENTS ↗
 - invert: INVERT
 
 ## Hero

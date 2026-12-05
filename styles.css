@@ -191,6 +191,20 @@ address {
   color: var(--fg);
 }
 
+.site-nav a.nav-pill {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  color: var(--fg);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+}
+
+.site-nav a.nav-pill:hover {
+  background: var(--inv-bg);
+  color: var(--inv-fg);
+  border-color: var(--inv-bg);
+}
+
 .header-controls {
   display: flex;
   align-items: center;
