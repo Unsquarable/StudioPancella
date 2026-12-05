@@ -684,11 +684,32 @@ button {
   user-select: none;
 }
 
-/* Force light button inside always-dark RED cinema frame */
-.red-player-card .btn--primary {
+/* Minimal brutalist play icon inside always-dark RED cinema frame */
+.play-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border: 1px solid #f5f5f5;
+  background: rgba(10, 10, 10, 0.65);
+  color: #f5f5f5;
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.play-icon-btn:hover {
   background: #f5f5f5;
   color: #0a0a0a;
-  border-color: #f5f5f5;
+  transform: scale(1.04);
+}
+
+.play-triangle {
+  width: 0;
+  height: 0;
+  margin-left: 4px;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  border-left: 15px solid currentColor;
 }
 
 /* ============================================================================

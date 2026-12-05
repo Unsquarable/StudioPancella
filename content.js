@@ -225,8 +225,6 @@ window.SITE_CONTENT = {
           { label: "WORKFLOW", value: "CINEMA & BROADCAST" },
         ],
         videoCaption: "PARTNER RED DIGITAL CAMERA — SHOWCASE",
-        videoPlayLabel: "AVVIA SHOWCASE RED (YOUTUBE NO-COOKIE)",
-        videoCookieNote: "Nessun cookie caricato fino al click.",
       },
       protocol: {
         index: "03 // PROTOCOLLO DI RISERVATEZZA",
@@ -374,8 +372,6 @@ window.SITE_CONTENT = {
           { label: "PIPELINE", value: "CINEMA & BROADCAST" },
         ],
         videoCaption: "RED DIGITAL CAMERA PARTNER — SHOWCASE",
-        videoPlayLabel: "LOAD RED SHOWCASE (YOUTUBE NO-COOKIE)",
-        videoCookieNote: "Zero cookies loaded until you click play.",
       },
       protocol: {
         index: "03 // CONFIDENTIALITY PROTOCOL",

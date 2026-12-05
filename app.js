@@ -27,7 +27,8 @@
   }
 
   function buildYoutubeEmbedUrl(id) {
-    return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0&autoplay=1`;
+    const safeId = encodeURIComponent(id);
+    return `https://www.youtube-nocookie.com/embed/${safeId}?autoplay=1&controls=0&rel=0&iv_load_policy=3&playsinline=1&loop=1&playlist=${safeId}`;
   }
 
   function buildYoutubeWatchUrl(id) {
